@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bug Menu · WhatsApp Crashing</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #0b2b1e, #0a1f15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      max-width: 400px;
+      width: 100%;
+      background: rgba(18, 40, 30, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px 48px 32px 32px;
+      padding: 28px 22px 32px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 255, 150, 0.15);
+      border: 1px solid rgba(0, 255, 150, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0, 255, 150, 0.2);
+    }
+
+    .header-icon {
+      background: #1f3d30;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      border: 1px solid #2eaa7a;
+    }
+
+    .header h1 {
+      color: #e6faf1;
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header h1 span {
+      color: #2eaa7a;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: #2eaa7a20;
+      color: #8ddfc4;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 40px;
+      border: 1px solid #2eaa7a40;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .menu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .menu-item {
+      background: rgba(0, 20, 12, 0.5);
+      border-radius: 28px;
+      padding: 14px 20px;
+      border: 1px solid rgba(0, 255, 150, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-item:active {
+      transform: scale(0.97);
+      background: rgba(0, 40, 25, 0.7);
+      border-color: #2eaa7a;
+    }
+
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-icon {
+      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      background: #142f22;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #2eaa7a60;
+      color: #b0f0d6;
+    }
+
+    .menu-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-title {
+      color: #e6faf1;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .menu-sub {
+      color: #86bba8;
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .menu-arrow {
+      color: #2eaa7a;
+      font-size: 18px;
+      opacity: 0.6;
+    }
+
+    .feature-badge {
+      background: #b33f3f30;
+      color: #ff9b9b;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 30px;
+      border: 1px solid #b33f3f60;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .danger-section {
+      margin: 20px 0 12px;
+      padding: 18px 16px;
+      background: rgba(180, 40, 40, 0.1);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 80, 80, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .danger-title {
+      color: #ffbaba;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .danger-title span {
+      background: #b33f3f40;
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 11px;
+      color: #ff9b9b;
+    }
+
+    .btn-crash {
+      width: 100%;
+      background: linear-gradient(145deg, #1f3a2c, #0f261b);
+      border: 1px solid #b33f3f70;
+      color: #ffc8c8;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 16px 10px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 6px 0 #0a1a12, 0 8px 20px rgba(0,0,0,0.5);
+      transition: all 0.08s linear;
+      cursor: pointer;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-crash:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #0a1a12;
+    }
+
+    .btn-crash i {
+      font-size: 24px;
+    }
+
+    .logout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      background: #0f241b;
+      padding: 12px 18px;
+      border-radius: 40px;
+      border: 1px solid #2eaa7a30;
+    }
+
+    .logout-label {
+      color: #b0e0d0;
+      font-weight: 500;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logout-toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      background: #2a3f34;
+      border-radius: 40px;
+      border: 1px solid #2eaa7a60;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .logout-toggle.active {
+      background: #b33f3f;
+      border-color: #ff7a7a;
+    }
+
+    .logout-toggle .toggle-knob {
+      width: 22px;
+      height: 22px;
+      background: #d4f0e4;
+      border-radius: 30px;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .logout-toggle.active .toggle-knob {
+      left: 26px;
+      background: #ffd0d0;
+    }
+
+    .status-badge {
+      margin-top: 20px;
+      background: #12251d;
+      border-radius: 60px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid #2eaa7a;
+    }
+
+    .status-text {
+      color: #aad9c8;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 20px;
+      background: #2eaa7a;
+      box-shadow: 0 0 12px #2eaa7a;
+      animation: pulse-green 1.8s infinite;
+    }
+
+    .dot.red {
+      background: #d64f4f;
+      box-shadow: 0 0 16px #d64f4f;
+      animation: pulse-red 1.2s infinite;
+    }
+
+    @keyframes pulse-green {
+      0% { opacity: 0.6; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0.6; transform: scale(0.9); }
+    }
+
+    @keyframes pulse-red {
+      0% { opacity: 0.5; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .footer-note {
+      color: #3f6a58;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 22px;
+      border-top: 1px solid #1d3d2d;
+      padding-top: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .footer-note i {
+      font-style: normal;
+      background: #1d3d2d;
+      padding: 2px 10px;
+      border-radius: 30px;
+      color: #80bbaa;
+    }
+
+    /* hapus style bawaan */
+    button {
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    /* responsif */
+    @media (max-width: 420px) {
+      .card { padding: 20px 16px; }
+      .menu-item { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="header-icon">🐞</div>
+      <h1>Bug <span>Menu</span></h1>
+      <div class="badge">WA v2.25</div>
+    </div>
+
+    <!-- Menu bug utama -->
+    <div class="menu-grid">
+      <div class="menu-item" id="lagTrigger">
+        <div class="menu-left">
+          <div class="menu-icon">⏳</div>
+          <div class="menu-text">
+            <div class="menu-title">Lag Crasher</div>
+            <div class="menu-sub">Android & iPhone · freeze UI</div>
+          </div>
+        </div>
+        <div class="menu-arrow">⚡</div>
+      </div>
+
+      <div class="menu-item" id="logoutTrigger">
+        <div class="menu-left">
+          <div class="menu-icon">🚪</div>
+          <div class="menu-text">
+            <div class="menu-title">Logout paksa</div>
+            <div class="menu-sub">keluar dari semua perangkat</div>
+          </div>
+        </div>
+        <div class="feature-badge">aktif</div>
+      </div>
+    </div>
+
+    <!-- Tombol CRASH (lag) -->
+    <div class="danger-section">
+      <div class="danger-title">
+        ⚠️ CRASH ENGINE
+        <span>lag</span>
+      </div>
+      <button class="btn-crash" id="crashButton">
+        <span>🌀</span>  FREEZE WHATSAPP  <span>🌀</span>
+      </button>
+      <div style="margin-top: 10px; color: #6f9b88; font-size: 12px; display: flex; justify-content: center; gap: 12px; background: #0d221a; padding: 6px 10px; border-radius: 40px;">
+        <span>📱 Android</span> <span>🍏 iPhone</span>
+      </div>
+    </div>
+
+    <!-- Logout toggle (aktif) -->
+    <div class="logout-row">
+      <div class="logout-label">
+        <span>🔴</span> Logout perangkat
+      </div>
+      <div class="logout-toggle active" id="logoutToggle">
+        <div class="toggle-knob"></div>
+      </div>
+    </div>
+
+    <!-- status -->
+    <div class="status-badge">
+      <span class="status-text">📡 status: <strong id="statusLabel">lag & logout aktif</strong></span>
+      <div class="status-indicator">
+        <span class="dot red" id="statusDot"></span>
+        <span style="color:#9acfc0; font-size:11px;" id="statusDevice">semua perangkat</span>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i>⚠️ efek simulasi · bug menu untuk testing</i>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ----- ELEMENTS -----
+      const crashBtn = document.getElementById('crashButton');
+      const lagItem = document.getElementById('lagTrigger');
+      const logoutItem = document.getElementById('logoutTrigger');
+      const logoutToggle = document.getElementById('logoutToggle');
+      const statusLabel = document.getElementById('statusLabel');
+      const statusDot = document.getElementById('statusDot');
+      const statusDevice = document.getElementById('statusDevice');
+
+      // state
+      let isLogoutActive = true;    // toggle aktif (default)
+      let crashCount = 0;
+
+      // ----- FUNGSI UPDATE STATUS UI -----
+      function updateStatusUI() {
+        if (isLogoutActive) {
+          statusLabel.innerText = 'lag & logout aktif';
+          statusDot.className = 'dot red';
+          statusDevice.innerText = 'semua perangkat';
+          logoutToggle.classList.add('active');
+        } else {
+          statusLabel.innerText = 'lag aktif (logout nonaktif)';
+          statusDot.className = 'dot';
+          statusDevice.innerText = 'hanya crash';
+          logoutToggle.classList.remove('active');
+        }
+      }
+
+      // ----- SIMULASI LAG / CRASHER (freeze) -----
+      function triggerLagCrasher() {
+        // efek lag: freeze UI selama 3.5 detik + notifikasi
+        const overlay = document.createElement('div');
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.width = '100%';
+        overlay.style.height = '100%';
+        overlay.style.background = 'rgba(0, 0, 0, 0.7)';
+        overlay.style.backdropFilter = 'blur(8px)';
+        overlay.style.zIndex = '9999';
+        overlay.style.display = 'flex';
+        overlay.style.alignItems = 'center';
+        overlay.style.justifyContent = 'center';
+        overlay.style.flexDirection = 'column';
+        overlay.style.color = '#e6faf1';
+        overlay.style.fontWeight = '600';
+        overlay.style.fontSize = '24px';
+        overlay.style.gap = '20px';
+        overlay.style.transition = 'opacity 0.2s';
+        overlay.innerHTML = `
+          <div style="background:#0f261b; padding: 40px 30px; border-radius: 64px; border: 1px solid #b33f3f; box-shadow: 0 0 50px #b33f3f60; text-align: center;">
+            <div style="font-size: 56px; margin-bottom: 16px;">⏳</div>
+            <div style="font-size: 22px; letter-spacing: 1px;">WHATSAPP LAG</div>
+            <div style="font-size: 14px; color: #b0dace; margin-top: 10px;">freeze UI · crasher aktif</div>
+            <div style="width: 80px; height: 4px; background: #2eaa7a; margin: 18px auto; border-radius: 8px; animation: pulse-green 1s infinite;"></div>
+            <div style="font-size: 13px; color: #b0b0b0;">${isLogoutActive ? '🔴 logout paksa aktif' : '🟢 logout nonaktif'}</div>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+
+        // jika logout aktif, tambahkan efek "log out from device"
+        if (isLogoutActive) {
+          // tambahkan notifikasi logout di overlay
+          const logoutNote = document.createElement('div');
+          logoutNote.style.marginTop = '12px';
+          logoutNote.style.background = '#b33f3f30';
+          logoutNote.style.padding = '10px 24px';
+          logoutNote.style.borderRadius = '60px';
+          logoutNote.style.border = '1px solid #b33f3f';
+          logoutNote.style.fontSize = '16px';
+          logoutNote.style.color = '#ffbaba';
+          logoutNote.innerText = '🚪 logout dari perangkat WhatsApp';
+          overlay.querySelector('div > div').appendChild(logoutNote);
+        }
+
+        // efek getar / notifikasi (haptic simulasi)
+        try {
+          if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+        } catch (_) {}
+
+        // setelah 3.8 detik hilangkan overlay
+        setTimeout(() => {
+          overlay.style.opacity = '0';
+          setTimeout(() => {
+            if (overlay.parentNode) overlay.remove();
+          }, 280);
+        }, 3800);
+
+        // tambahkan counter (efek samping)
+        crashCount++;
+        console.log(`[BugMenu] crash #${crashCount} | logout: ${isLogoutActive}`);
+      }
+
+      // ----- TOGGLE LOGOUT -----
+      function toggleLogout() {
+        isLogoutActive = !isLogoutActive;
+        updateStatusUI();
+
+        // efek visual toggle
+        if (isLogoutActive) {
+          // notifikasi "logout aktif"
+          showToast('🔴 Logout paksa AKTIF', '#b33f3f');
+        } else {
+          showToast('🟢 Logout dinonaktifkan', '#2eaa7a');
+        }
+      }
+
+      // ----- TOAST SEDERHANA -----
+      function showToast(msg, color = '#2eaa7a') {
+        const toast = document.createElement('div');
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.background = '#0f261b';
+        toast.style.color = '#e6faf1';
+        toast.style.padding = '12px 28px';
+        toast.style.borderRadius = '60px';
+        toast.style.border = `1px solid ${color}`;
+        toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.7)';
+        toast.style.fontWeight = '500';
+        toast.style.fontSize = '15px';
+        toast.style.zIndex = '99999';
+        toast.style.backdropFilter = 'blur(6px)';
+        toast.style.borderLeft = `6px solid ${color}`;
+        toast.style.letterSpacing = '0.3px';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => { if (toast.parentNode) toast.remove(); }, 300);
+        }, 2600);
+      }
+
+      // ----- EVENT LISTENER -----
+      // 1. Tombol CRASH
+      crashBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        triggerLagCrasher();
+      });
+
+      // 2. Menu item "Lag Crasher" (klik juga trigger)
+      lagItem.addEventListener('click', function(e) {
+        e.stopPropagation();
+        triggerLagCrasher();
+        // efek ripple kecil
+        this.style.background = 'rgba(0, 60, 30, 0.5)';
+        setTimeout(() => { this.style.background = ''; }, 200);
+      });
+
+      // 3. Menu item "Logout paksa" -> trigger toggle (fast)
+      logoutItem.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleLogout();
+        // animasi
+        this.style.background = 'rgba(180, 40, 40, 0.2)';
+        setTimeout(() => { this.style.background = ''; }, 150);
+      });
+
+      // 4. Toggle switch
+      logoutToggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleLogout();
+      });
+
+      // 5. (opsional) klik pada status badge untuk reset / info
+      // tidak perlu
+
+      // inisialisasi UI
+      updateStatusUI();
+
+      // tambahan: ketika page dimuat, kasih toast welcome
+      window.addEventListener('load', function() {
+        setTimeout(() => {
+          showToast('🐞 Bug Menu siap · geser toggle', '#2eaa7a');
+        }, 400);
+      });
+
+    })();
+  </script>
+</body>
+</html>
